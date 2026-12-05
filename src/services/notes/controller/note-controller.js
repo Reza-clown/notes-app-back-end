@@ -10,11 +10,11 @@ export const createNote = async (req, res, next) => {
     body,
     tags
   });
- 
+
   if (!note) {
     return next(new InvariantError('Catatan gagal ditambahkan'));
   }
- 
+
   return response(res, 201, 'Catatan berhasil ditambahkan', { noteId: note.id });
 };
 
@@ -26,11 +26,11 @@ export const getNotes = async (req, res) => {
 export const getNoteById = async (req, res, next) => {
   const { id } = req.params;
   const note = await NoteRepositories.getNoteById(id);
- 
+
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
- 
+
   return response(res, 200, 'Catatan sukses ditampilkan', { note });
 };
 
@@ -42,7 +42,7 @@ export const editNote = async (req, res, next) => {
     body,
     tags
   } = req.validated;
- 
+
   const note = await NoteRepositories.editNote({
     id,
     title,
@@ -52,17 +52,17 @@ export const editNote = async (req, res, next) => {
   if (!note) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
-  
+
   return response(res, 200, 'Catatan berhasil diperbarui', note);
 };
 
 export const deleteNote = async (req, res, next) => {
   const { id } = req.params;
   const deletedNote = await NoteRepositories.deleteNote(id);
- 
+
   if (!deletedNote) {
     return next(new NotFoundError('Catatan tidak ditemukan'));
   }
- 
+
   return response(res, 200, 'Catatan berhasil dihapus', deletedNote);
 };
